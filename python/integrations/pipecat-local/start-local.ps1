@@ -45,7 +45,7 @@ Start-Sleep -Seconds 2
 # --- locate python ---
 $Python = $env:PYTHON_EXE
 if (-not $Python -or -not (Test-Path $Python)) {
-    $venvPy = 'C:\Users\User\AppData\Local\Temp\opencode\pypi-venv2\Scripts\python.exe'
+    $venvPy = Join-Path $Root '.venv\Scripts\python.exe'
     if (Test-Path $venvPy) { $Python = $venvPy }
     else {
         $cmd = Get-Command python -ErrorAction SilentlyContinue
@@ -57,7 +57,7 @@ if (-not $Python) { Write-Host 'ERROR: python not found. Set PYTHON_EXE.'; exit 
 # --- locate llama.cpp + GGUF (optional: Friendly provider works without) ---
 $Llama = $env:LLAMA_EXE
 if (-not $Llama -or -not (Test-Path $Llama)) {
-    $known = 'C:\Users\User\AppData\Local\Temp\opencode\llama-cpp\llama-server.exe'
+    $known = Join-Path $Root 'llama-cpp\llama-server.exe'
     if (Test-Path $known) { $Llama = $known }
     else {
         $cmd = Get-Command llama-server -ErrorAction SilentlyContinue
@@ -68,8 +68,7 @@ $Gguf = $env:LLM_GGUF
 if (-not $Gguf -or -not (Test-Path $Gguf)) {
     $candidates = @(
         (Join-Path $Root 'models\llm\qwen2.5-1.5b-instruct-q4_k_m.gguf'),
-        'C:\Users\User\AppData\Local\Temp\opencode\models\qwen15\qwen2.5-1.5b-instruct-q4_k_m.gguf',
-        'C:\Users\User\AppData\Local\Temp\opencode\models\qwen\qwen2.5-0.5b-instruct-q4_k_m.gguf'
+        (Join-Path $Root 'models\qwen2.5-1.5b-instruct-q4_k_m.gguf')
     )
     foreach ($cand in $candidates) {
         if (Test-Path $cand) { $Gguf = $cand; break }

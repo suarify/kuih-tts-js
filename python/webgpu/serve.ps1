@@ -7,7 +7,7 @@ if (-not $Root) { $Root = (Get-Location).Path }
 
 $Python = $env:PYTHON_EXE
 if (-not $Python -or -not (Test-Path $Python)) {
-    $venvPy = 'C:\Users\User\AppData\Local\Temp\opencode\pypi-venv2\Scripts\python.exe'
+    $venvPy = Join-Path $Root '.venv\Scripts\python.exe'
     if (Test-Path $venvPy) { $Python = $venvPy }
     else {
         $cmd = Get-Command python -ErrorAction SilentlyContinue
